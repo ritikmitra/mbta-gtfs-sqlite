@@ -13,16 +13,18 @@ Guidance for AI coding agents working on mbta-gtfs-sqlite, a Python package that
 ## Commands
 
 ```bash
-poetry install                                   # Install dependencies, including dev tools
-poetry check --lock                              # Check poetry.lock matches pyproject.toml (CI)
-poetry run black --check .                       # Check formatting (CI); drop --check to format
-poetry run python -c "import mbta_gtfs_sqlite"   # Import smoke test (CI)
-poetry run python scripts/benchmark_ingest.py    # Ingest wall time and peak memory on a real feed
+uv sync                                      # Install dependencies, including dev tools
+uv lock --check                              # Check uv.lock matches pyproject.toml (CI)
+uv run ruff check .                          # Lint (CI); add --fix to apply safe fixes
+uv run ruff format --check .                 # Check formatting (CI); drop --check to format
+uv build                                     # Build the sdist and wheel into dist/ (CI)
+uv run python -c "import mbta_gtfs_sqlite"   # Import smoke test (CI)
+uv run python scripts/benchmark_ingest.py    # Ingest wall time and peak memory on a real feed
 ```
 
 ## Repo notes
 
 - Bumping `version` in `pyproject.toml` on `main` publishes to PyPI and creates a GitHub release automatically (`.github/workflows/release.yml`). Only bump it when a release is intended.
-- There's no test suite. CI only checks the lockfile, formatting, and that the package imports on Python 3.11 through 3.14, so keep code compatible with 3.11 and test behavior changes by hand.
+- There's no test suite. CI only checks the lockfile, linting, formatting, and that the package builds and imports on Python 3.11 through 3.14, so keep code compatible with 3.11 and test behavior changes by hand.
 - `data-ingestion`, `mbta-performance`, and other TransitMatters repos depend on this package. Treat changes to `MbtaGtfsArchive`, `GtfsFeed`, or the models in `mbta_gtfs_sqlite/models/` as public API changes.
 - Ingest is memory-sensitive (full feeds are around 200 MB of sqlite) and is batched via `ingest_batch_size`. Run the benchmark before and after changes to ingest. It downloads the feed into `feeds/`, which is gitignored.

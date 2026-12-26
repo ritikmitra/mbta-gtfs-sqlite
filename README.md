@@ -230,8 +230,8 @@ uv run python scripts/benchmark_ingest.py
 
 The benchmark downloads the current MBTA feed into `feeds/` and reports ingest time and peak memory.
 
-If you use VS Code, install the recommended Ruff extension (listed in `.vscode/extensions.json`) to format and fix imports on save.
+If you use VS Code, install the recommended Ruff extension (listed in `.vscode/extensions.json`) to format and apply lint fixes on save.
 
 ### Releasing
 
-Bump `version` in `pyproject.toml` (for example with `uv version --bump patch`) and merge to `main`. The release workflow publishes any version not already on PyPI and creates a matching GitHub release.
+Bump the version with `uv version --bump patch` (or `minor` / `major`), which updates both `pyproject.toml` and `uv.lock`. If you edit `version` by hand, run `uv lock` afterwards, or the lockfile check in CI will fail. Commit both files and merge to `main`. The release workflow publishes any version not already on PyPI and creates a matching GitHub release.

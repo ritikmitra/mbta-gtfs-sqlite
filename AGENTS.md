@@ -24,7 +24,7 @@ uv run python scripts/benchmark_ingest.py    # Ingest wall time and peak memory 
 
 ## Repo notes
 
-- Bumping `version` in `pyproject.toml` on `main` publishes to PyPI and creates a GitHub release automatically (`.github/workflows/release.yml`). Only bump it when a release is intended.
+- Bumping `version` in `pyproject.toml` on `main` publishes to PyPI and creates a GitHub release automatically (`.github/workflows/release.yml`). Only bump it when a release is intended. Use `uv version --bump <part>` (or run `uv lock` after a manual edit) and commit `uv.lock` along with it, because `uv.lock` records the package's own version and CI checks that they match.
 - There's no test suite. CI only checks the lockfile, linting, formatting, and that the package builds and imports on Python 3.11 through 3.14, so keep code compatible with 3.11 and test behavior changes by hand.
 - `data-ingestion`, `mbta-performance`, and other TransitMatters repos depend on this package. Treat changes to `MbtaGtfsArchive`, `GtfsFeed`, or the models in `mbta_gtfs_sqlite/models/` as public API changes.
 - Ingest is memory-sensitive (full feeds are around 200 MB of sqlite) and is batched via `ingest_batch_size`. Run the benchmark before and after changes to ingest. It downloads the feed into `feeds/`, which is gitignored.
